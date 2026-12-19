@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanmay Thakur | CSE student, Python and web</title>
+<meta name="description" content="Portfolio of Tanmay Thakur, B.Tech CSE student at Bennett University learning full stack web development with JavaScript and Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f2f4f8;
+    --paper-2: #e6eaf2;
+    --ink: #121c36;
+    --ink-soft: #46506b;
+    --line: #c9d0df;
+    --blue: #2a45f0;
+    --code-bg: #121c36;
+    --code-text: #dfe5f7;
+    --code-key: #8fa2ff;
+    --code-str: #9be3c0;
+    --code-dim: #7d89ad;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Public Sans", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue); text-underline-offset: 3px; }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { width: min(1040px, 100% - 40px); margin-inline: auto; }
+
+  /* top bar */
+  header.bar { border-bottom: 1px solid var(--line); }
+  header.bar .wrap { display: flex; justify-content: space-between; align-items: center; padding-block: 18px; gap: 16px; flex-wrap: wrap; }
+  .mark { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+  nav ul { list-style: none; display: flex; gap: 22px; flex-wrap: wrap; }
+  nav a { color: var(--ink-soft); text-decoration: none; font-size: .95rem; font-weight: 500; }
+  nav a:hover { color: var(--blue); }
+
+  /* hero */
+  .hero { padding-block: 72px 80px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  h1 {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    margin-bottom: 20px;
+  }
+  .lede { font-size: 1.15rem; color: var(--ink-soft); max-width: 34ch; margin-bottom: 30px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 12px 22px; border-radius: 6px; font-weight: 600; font-size: .98rem;
+    text-decoration: none; border: 2px solid var(--ink);
+  }
+  .btn.primary { background: var(--ink); color: var(--paper); }
+  .btn.primary:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn.ghost { color: var(--ink); }
+  .btn.ghost:hover { background: var(--paper-2); color: var(--ink); }
+
+  pre.code {
+    background: var(--code-bg); color: var(--code-text);
+    font-family: "IBM Plex Mono", monospace; font-size: .92rem; line-height: 1.8;
+    padding: 26px 28px; border-radius: 10px; overflow-x: auto;
+    box-shadow: 8px 8px 0 var(--line);
+  }
+  .k { color: var(--code-key); } .s { color: var(--code-str); } .d { color: var(--code-dim); }
+
+  /* sections */
+  section.block { padding-block: 64px; border-top: 1px solid var(--line); }
+  section.block .wrap { display: grid; grid-template-columns: 220px 1fr; gap: 40px; }
+  h2 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 1.6rem; letter-spacing: -0.015em; line-height: 1.2; }
+  .body p { max-width: 62ch; margin-bottom: 16px; }
+  .body p:last-child { margin-bottom: 0; }
+
+  /* skills */
+  dl.skills { display: grid; grid-template-columns: 150px 1fr; row-gap: 16px; column-gap: 20px; }
+  dl.skills dt { font-weight: 600; }
+  dl.skills dd { color: var(--ink-soft); }
+
+  /* projects */
+  .project {
+    background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 26px 28px; max-width: 640px;
+  }
+  .project h3 { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.3rem; margin-bottom: 6px; }
+  .project p { color: var(--ink-soft); margin-bottom: 14px; }
+  .tags { list-style: none; display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tags li { font-family: "IBM Plex Mono", monospace; font-size: .8rem; background: var(--paper-2); padding: 3px 10px; border-radius: 4px; }
+  .project .links a { font-weight: 600; margin-right: 18px; }
+  .more { margin-top: 18px; color: var(--ink-soft); max-width: 52ch; }
+
+  /* certs */
+  ul.plain { list-style: none; }
+  ul.plain li { padding-block: 10px; border-bottom: 1px solid var(--line); max-width: 560px; }
+  ul.plain li:first-child { padding-top: 0; }
+
+  /* contact */
+  .contact-list { list-style: none; }
+  .contact-list li { margin-bottom: 8px; }
+  .contact-list span { display: inline-block; width: 90px; color: var(--ink-soft); }
+
+  footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--ink-soft); font-size: .9rem; }
+
+  @media (max-width: 820px) {
+    .hero { padding-block: 44px 56px; }
+    .hero .wrap, section.block .wrap { grid-template-columns: 1fr; gap: 24px; }
+    section.block { padding-block: 48px; }
+    dl.skills { grid-template-columns: 1fr; row-gap: 2px; }
+    dl.skills dd { margin-bottom: 14px; }
+    pre.code { font-size: .82rem; padding: 20px; box-shadow: 5px 5px 0 var(--line); }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top">Tanmay Thakur</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Tanmay Thakur</h1>
+        <p class="lede">First-year CSE student learning to build websites from the front end to the back end.</p>
+        <div class="btns">
+          <a class="btn primary" href="#projects">See my projects</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+<pre class="code" aria-label="A short Python snippet describing Tanmay"><span class="k">class</span> Tanmay:
+    college  = <span class="s">"Bennett University"</span>
+    course   = <span class="s">"B.Tech CSE, 2026-30"</span>
+    knows    = [<span class="s">"HTML"</span>, <span class="s">"CSS"</span>, <span class="s">"Python"</span>]
+    learning = [<span class="s">"JavaScript"</span>, <span class="s">"full stack"</span>, <span class="s">"DSA"</span>]
+    next_up  = <span class="s">"build a real project"</span>
+    <span class="d"># looking for internships,</span>
+    <span class="d"># hackathons, open source</span>
+    open_to_work = <span class="k">True</span></pre>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <div class="body">
+        <p>I'm Tanmay, a first-year B.Tech student in Computer Science at Bennett University, Greater Noida. I started with HTML and CSS because I liked seeing my code turn into an actual page in the browser, and I haven't really stopped since.</p>
+        <p>These days I'm learning JavaScript and working towards full stack web development, so I can build a whole app myself, from the screen people see to the server behind it. I'm also working through Python and data structures on the side.</p>
+        <p>I don't have big projects to show yet, but I'm building them now. If you know of an internship, a hackathon team or an open-source project that needs a beginner who is willing to put in the hours, I'd love to hear from you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div class="body">
+        <dl class="skills">
+          <dt>Comfortable with</dt><dd>HTML, CSS, Python (basics)</dd>
+          <dt>Learning now</dt><dd>JavaScript, full stack web development, data structures</dd>
+          <dt>Also use</dt><dd>Git and GitHub for my code</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="body">
+
+        <article class="project">
+          <h3>This portfolio</h3>
+          <p>A single-page site written by hand in HTML and CSS, responsive down to phone screens and hosted on GitHub Pages.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>GitHub Pages</li></ul>
+          <div class="links">
+            <!-- Replace # with your repository link, for example https://github.com/your-username/portfolio -->
+            <a href="#">Source code</a>
+          </div>
+        </article>
+
+        <!--
+          To add a project, copy the whole <article> block above, paste it below it,
+          and change the title, description, tags and links.
+        -->
+
+        <p class="more">Next on my list: a Python expense tracker, and a small full stack app once I'm comfortable with JavaScript.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="certificates">
+    <div class="wrap">
+      <h2>Certificates</h2>
+      <div class="body">
+        <ul class="plain">
+          <li>HTML and CSS: Building a Single-Page Website</li>
+          <li>Introduction to Python</li>
+          <li>Introduction to HTML</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <div class="body">
+        <p>Email is the easiest way to reach me. I reply to everything.</p>
+        <ul class="contact-list">
+          <li><span>Email</span><a href="mailto:tanmaythakur7668@gmail.com">tanmaythakur7668@gmail.com</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/tanmaythakur-" target="_blank" rel="noopener">linkedin.com/in/tanmaythakur-</a></li>
+          <!-- Add your GitHub once your profile is ready:
+          <li><span>GitHub</span><a href="https://github.com/your-username">github.com/your-username</a></li> -->
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Tanmay Thakur, Greater Noida, India</div>
+</footer>
+
+<script>
+window.SITE_CHAT_CONFIG = {
+  name: "Ask about Tanmay",
+  placeholder: "Type your question",
+  greeting: "Hi! Ask me anything about Tanmay's skills, what he's learning, or how to contact him.",
+  suggestions: ["What are you learning?", "What skills do you have?", "How can I contact you?"],
+  fallback: "I don't have an answer for that one. The quickest way to get a reply is to email Tanmay at tanmaythakur7668@gmail.com.",
+  faq: [
+    { keywords: ["hi", "hello", "hey", "namaste"], answer: "Hi! What would you like to know about Tanmay?" },
+    { keywords: ["who", "about", "yourself", "introduce", "tanmay"], answer: "Tanmay is a first-year B.Tech Computer Science student at Bennett University, Greater Noida. He enjoys building websites and is working towards full stack web development." },
+    { keywords: ["learning", "learn", "studying", "javascript", "full stack", "fullstack", "dsa", "data structures"], answer: "Right now he's learning **JavaScript**, **full stack web development** and **data structures**." },
+    { keywords: ["skill", "skills", "tech", "stack", "language", "python", "html", "css"], answer: "He's comfortable with:\n- HTML and CSS\n- Python (basics)\n\nHe also uses Git and GitHub, and is learning JavaScript and full stack development." },
+    { keywords: ["project", "projects", "built", "made"], answer: "So far this portfolio site is his first project. Next on his list are a Python expense tracker and a small full stack app." },
+    { keywords: ["certificate", "certificates", "certification", "course", "courses"], answer: "Certificates:\n- HTML and CSS: Building a Single-Page Website\n- Introduction to Python\n- Introduction to HTML" },
+    { keywords: ["college", "university", "study", "education", "bennett", "degree", "btech", "b.tech"], answer: "He's doing B.Tech in Computer Science and Engineering at Bennett University, Greater Noida (2026-2030)." },
+    { keywords: ["contact", "email", "mail", "reach", "linkedin", "hire", "connect"], answer: "You can email him at tanmaythakur7668@gmail.com or find him on LinkedIn: https://www.linkedin.com/in/tanmaythakur-" },
+    { keywords: ["internship", "job", "opportunity", "hackathon", "open source", "available", "looking"], answer: "Yes, he's looking for an internship, a hackathon team or an open-source project where he can build and learn. Email him at tanmaythakur7668@gmail.com." },
+    { keywords: ["where", "location", "live", "city", "noida"], answer: "He's based in Noida, Uttar Pradesh." },
+    { keywords: ["thanks", "thank", "bye"], answer: "You're welcome! Feel free to email Tanmay if you'd like to talk." }
+  ]
+};
+</script>
+<script src="chatbot.js" data-local="hybrid" defer></script>
+</body>
+</html>
